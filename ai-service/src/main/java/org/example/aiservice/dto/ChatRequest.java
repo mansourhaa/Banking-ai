@@ -1,35 +1,24 @@
 package org.example.aiservice.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import java.math.BigDecimal;
 import java.util.List;
 
-@Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
+@Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class ChatRequest {
-    private String userId;
-    private String langue;
-    private String userMessage;
+    private String     userMessage;
+    private String     langue;
     private BigDecimal totalBalance;
     private BigDecimal income30d;
     private BigDecimal expenses30d;
-    private BigDecimal avgBalance30d;
     private BigDecimal savingsRate;
-    private Integer transfersToday;        // ← ADD THIS!
-    private String topSpendingCategory;
-    private List<MessageHistory> history;
+    private String     topSpendingCategory;
+    private Integer    transfersToday;
+    private List<HistoryMessage> history;
 
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class MessageHistory {
-        private String role;
+    @Data @NoArgsConstructor @AllArgsConstructor
+    public static class HistoryMessage {
+        private String role;    // user | assistant
         private String content;
     }
 }

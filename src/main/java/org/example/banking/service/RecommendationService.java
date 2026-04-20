@@ -5,10 +5,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.example.banking.dto.response.RecommendationResponse;
 import org.example.banking.model.Recommendation;
 import org.example.banking.model.Transaction;
-import org.example.banking.repository.AccountRepository;
-import org.example.banking.repository.RecommendationRepository;
-import org.example.banking.repository.TransactionRepository;
-import org.example.banking.repository.UserRepository;
+import org.example.banking.dao.repository.AccountRepository;
+import org.example.banking.dao.repository.RecommendationRepository;
+import org.example.banking.dao.repository.TransactionRepository;
+import org.example.banking.dao.repository.UserRepository;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -29,7 +29,7 @@ public class RecommendationService {
     private final TransactionRepository transactionRepository;
     private final UserRepository userRepository;
 
-    // ── Get current logged-in user id ──────────────────────────────────────
+
     private Long getCurrentUserId() {
         String email = SecurityContextHolder.getContext()
                 .getAuthentication().getName();

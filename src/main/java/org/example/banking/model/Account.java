@@ -7,10 +7,10 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "accounts")
-@Data
-@Builder
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Account {
 
     @Id
@@ -20,24 +20,18 @@ public class Account {
     @Column(name = "user_id", nullable = false)
     private Long userId;
 
-    @Column(name = "numero_compte", nullable = false, unique = true)
-    private String numeroCompte;
+    @Column(name = "account_number")
+    private String accountNumber; // ✅ accountNumber
 
-    @Column(nullable = false, length = 20)
-    private String type;
+    @Builder.Default
+    private String type = "COURANT";
 
-    @Column(nullable = false, precision = 15, scale = 2)
-    private BigDecimal solde;
+    @Builder.Default
+    private BigDecimal solde = BigDecimal.ZERO;
 
-    @Column(nullable = false, length = 5)
-    private String devise;
+    @Builder.Default
+    private String devise = "TND";
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
-    @PrePersist
-    public void prePersist() {
-        if (createdAt == null) createdAt = LocalDateTime.now();
-        if (devise == null) devise = "TND";
-    }
+    @Builder.Default
+    private LocalDateTime createdAt = LocalDateTime.now();
 }

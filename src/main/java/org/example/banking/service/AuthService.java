@@ -7,7 +7,7 @@ import org.example.banking.dto.request.RegisterRequest;
 import org.example.banking.dto.response.AuthResponse;
 import org.example.banking.model.RefreshToken;
 import org.example.banking.model.User;
-import org.example.banking.repository.UserRepository;
+import org.example.banking.dao.repository.UserRepository;
 import org.example.banking.security.jwt.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

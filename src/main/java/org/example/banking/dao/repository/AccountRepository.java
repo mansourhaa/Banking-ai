@@ -1,4 +1,4 @@
-package org.example.banking.repository;
+package org.example.banking.dao.repository;
 
 import org.example.banking.model.Account;
 import org.springframework.data.jpa.repository.JpaRepository;

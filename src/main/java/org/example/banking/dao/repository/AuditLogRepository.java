@@ -1,4 +1,4 @@
-package org.example.banking.repository;
+package org.example.banking.dao.repository;
 
 import org.example.banking.model.AuditLog;
 import org.springframework.data.domain.Page;
@@ -8,11 +8,15 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
+public interface AuditLogRepository
+        extends JpaRepository<AuditLog, Long> {
 
+    // ✅ par userId (Long)
     List<AuditLog> findByUserIdOrderByTimestampDesc(Long userId);
 
-    Page<AuditLog> findAllByOrderByTimestampDesc(Pageable pageable);
+    // ✅ par email
+    List<AuditLog> findByUserEmailOrderByTimestampDesc(String email);
 
-    Page<AuditLog> findByActionOrderByTimestampDesc(String action, Pageable pageable);
+    // ✅ pagination
+    Page<AuditLog> findAllByOrderByTimestampDesc(Pageable pageable);
 }

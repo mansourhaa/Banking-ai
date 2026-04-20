@@ -7,7 +7,7 @@ import org.example.banking.service.DashboardService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.example.banking.repository.UserRepository;
+import org.example.banking.dao.repository.UserRepository;
 
 @RestController
 @RequestMapping("/api/dashboard")

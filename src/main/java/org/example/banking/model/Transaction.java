@@ -7,38 +7,26 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "transactions")
-@Data
-@Builder
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Transaction {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
-
-    @Column(name = "account_id", nullable = false)
-    private Long accountId;
-
-    @Column(nullable = false, length = 20)
-    private String type;
-
-    @Column(nullable = false, precision = 15, scale = 2)
+    private Long       userId;      // ✅ ajouté
+    private Long       accountId;
     private BigDecimal montant;
+    private String     type;
 
-    @Column(nullable = false, length = 50)
-    private String categorie;
+    @Builder.Default
+    private String categorie = "AUTRE";
 
     private String description;
 
-    @Column(nullable = false)
-    private LocalDateTime date;
-
-    @PrePersist
-    public void prePersist() {
-        if (date == null) date = LocalDateTime.now();
-    }
+    @Builder.Default
+    private LocalDateTime date = LocalDateTime.now();
 }

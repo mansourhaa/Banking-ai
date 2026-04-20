@@ -6,36 +6,28 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "recommendations")
-@Data
-@Builder
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class Recommendation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
-
-    @Column(nullable = false)
+    private Long   userId;
     private String titre;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(nullable = false, length = 20)
-    private String type; // SAVINGS / BUDGET / INVESTMENT / TRANSFER / GENERAL
+    private String type;
 
-    @Column(name = "created_at")
-    private LocalDateTime dateCreation;
-
-    @Column(nullable = false)
+    @Builder.Default
     private boolean read = false;
 
-    @PrePersist
-    public void prePersist() {
-        if (dateCreation == null) dateCreation = LocalDateTime.now();
-    }
+    @Builder.Default
+    @Column(name = "date_creation")
+    private LocalDateTime dateCreation = LocalDateTime.now();
 }

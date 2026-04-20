@@ -3,7 +3,7 @@ package org.example.banking.service;
 import lombok.RequiredArgsConstructor;
 import org.example.banking.model.RefreshToken;
 import org.example.banking.model.User;
-import org.example.banking.repository.RefreshTokenRepository;
+import org.example.banking.dao.repository.RefreshTokenRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;

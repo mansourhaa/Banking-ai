@@ -3,40 +3,31 @@ package org.example.banking.model;
 import jakarta.persistence.*;
 import lombok.*;
 import java.time.Instant;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "refresh_tokens")
-@Data
-@Builder
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class RefreshToken {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 512)
+    @Column(unique = true, nullable = false)
     private String token;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+    @Column(nullable = false)
+    private Long userId;       // ✅ userId
 
     @Column(nullable = false)
-    private String email;
-
-    @Column(name = "expiry_date", nullable = false)
-    private Instant expiryDate;
+    private String email;      // ✅ email pas userEmail
 
     @Column(nullable = false)
-    private boolean revoked;
+    private Instant expiryDate; // ✅ Instant pas LocalDateTime
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
-
-    @PrePersist
-    public void prePersist() {
-        if (createdAt == null) createdAt = LocalDateTime.now();
-    }
+    @Builder.Default
+    private boolean revoked = false; // ✅ revoked
 }

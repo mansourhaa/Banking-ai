@@ -6,40 +6,27 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "audit_logs")
-@Data
-@Builder
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class AuditLog {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_id")
-    private Long userId;
-
-    @Column(name = "user_email", nullable = false)
+    private Long   userId;      // ✅ ajouté
     private String userEmail;
-
-    @Column(nullable = false, length = 50)
     private String action;
+    private String ipAddress;   // ✅ ajouté
 
-    @Column(length = 255)
+    @Column(columnDefinition = "TEXT")
     private String details;
 
-    @Column(name = "ip_address", length = 50)
-    private String ipAddress;
+    @Builder.Default
+    private String status = "SUCCESS";
 
-    @Column(nullable = false)
-    private LocalDateTime timestamp;
-
-    @Column(nullable = false, length = 10)
-    private String status;
-
-    @PrePersist
-    public void prePersist() {
-        if (timestamp == null) timestamp = LocalDateTime.now();
-        if (status == null) status = "SUCCESS";
-    }
+    @Builder.Default
+    private LocalDateTime timestamp = LocalDateTime.now();
 }

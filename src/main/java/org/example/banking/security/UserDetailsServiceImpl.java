@@ -2,7 +2,7 @@ package org.example.banking.security;
 
 import lombok.RequiredArgsConstructor;
 import org.example.banking.model.User;
-import org.example.banking.repository.UserRepository;
+import org.example.banking.dao.repository.UserRepository;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;

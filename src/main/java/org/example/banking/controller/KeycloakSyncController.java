@@ -2,7 +2,7 @@ package org.example.banking.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.banking.model.User;
-import org.example.banking.repository.UserRepository;
+import org.example.banking.dao.repository.UserRepository;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;

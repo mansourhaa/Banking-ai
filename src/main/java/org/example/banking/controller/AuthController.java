@@ -7,7 +7,7 @@ import org.example.banking.dto.request.RegisterRequest;
 import org.example.banking.dto.response.ApiResponse;
 import org.example.banking.dto.response.AuthResponse;
 import org.example.banking.model.User;
-import org.example.banking.repository.UserRepository;
+import org.example.banking.dao.repository.UserRepository;
 import org.example.banking.service.AuthService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

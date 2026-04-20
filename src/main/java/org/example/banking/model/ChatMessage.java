@@ -6,30 +6,26 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "chat_messages")
-@Data
-@Builder
+@Getter @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class ChatMessage {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "user_id", nullable = false)
-    private Long userId;
+    private Long   userId;
 
-    @Column(nullable = false, length = 20)
-    private String role;
-
-    @Column(nullable = false, columnDefinition = "TEXT")
+    @Column(columnDefinition = "TEXT")
     private String content;
 
-    @Column(name = "created_at")
-    private LocalDateTime createdAt;
+    private String role;
 
-    @PrePersist
-    public void prePersist() {
-        if (createdAt == null) createdAt = LocalDateTime.now();
-    }
+    @Builder.Default
+    private String langue = "FR";
+
+    @Builder.Default
+    private LocalDateTime createdAt = LocalDateTime.now();
 }

@@ -2,7 +2,7 @@ package org.example.banking.service;
 
 import lombok.RequiredArgsConstructor;
 import org.example.banking.model.AuditLog;
-import org.example.banking.repository.AuditLogRepository;
+import org.example.banking.dao.repository.AuditLogRepository;
 import org.springframework.stereotype.Service;
 
 @Service
